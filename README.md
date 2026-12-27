@@ -102,7 +102,5 @@ tests/                  graph.test.js (unit) and api.test.js (over HTTP)
 - An imported story is always a draft, even if the original was published.
 
 ## Video
-
+the video is attached on moodle
 A 3 to 5 minute screen recording showing: creating a story, a refused publish, the fixed publish, a full playthrough, and an illegal move refused with 409.
-
-Link: https://youtu.be/tnpay7C087U
