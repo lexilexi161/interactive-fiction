@@ -1,0 +1,72 @@
+{
+  "title": "Terminus",
+  "summary": "You fell asleep on the last metro. It is still running.",
+  "start": 0,
+  "scenes": [
+    {
+      "title": "The last train",
+      "body": "00:48. You wake up with your cheek against the window. The carriage is empty. On the map above the door there is only one station left, and somebody has scratched out its name.\n\nThe train is not slowing down.",
+      "isEnding": false,
+      "choices": [
+        { "label": "Walk up to the driver's cabin", "to": 1 },
+        { "label": "Wait for the station", "to": 2 },
+        { "label": "Pull the emergency brake", "to": 3 }
+      ]
+    },
+    {
+      "title": "The cabin",
+      "body": "The door isn't locked. The radio is on, the seat is still warm, and nobody is driving.\n\nThere is a note taped to the dashboard: WHOEVER SITS DOWN TAKES THE SHIFT.",
+      "isEnding": false,
+      "choices": [
+        { "label": "Sit down", "to": 4 },
+        { "label": "Reach over the seat and pull the brake", "to": 3 },
+        { "label": "Go back to your carriage", "to": 0 }
+      ]
+    },
+    {
+      "title": "The platform",
+      "body": "White tiles, no name anywhere, and posters for films that came out before you were born. The clock says 00:48.\n\nAt the far end, a man is sweeping a floor that is already clean.",
+      "isEnding": false,
+      "choices": [
+        { "label": "Talk to him", "to": 5 },
+        { "label": "Get back on before the doors close", "to": 1 }
+      ]
+    },
+    {
+      "title": "The tunnel",
+      "body": "The brakes scream and the doors open onto nothing. Way behind you there is a small green light. Ahead, in the dark, you can hear a broom.",
+      "isEnding": false,
+      "choices": [
+        { "label": "Walk towards the green light", "to": 6 },
+        { "label": "Walk towards the broom", "to": 2 }
+      ]
+    },
+    {
+      "title": "The shift",
+      "body": "The seat fits you perfectly. Your hands already know which lever does what.\n\nYou'll be relieved when somebody else falls asleep. It's a big city. It shouldn't take more than a few years.",
+      "isEnding": true,
+      "choices": []
+    },
+    {
+      "title": "The sweeper",
+      "body": "He looks at your ticket before he looks at you.\n\n\"Still valid,\" he says, and he sounds surprised. \"Most people come down here with a used one. So, what do you want for it?\"",
+      "isEnding": false,
+      "choices": [
+        { "label": "\"The way out.\"", "to": 6 },
+        { "label": "\"Nothing. You look tired, let me do the rest.\"", "to": 7 }
+      ]
+    },
+    {
+      "title": "Exit 4",
+      "body": "A metal door, a lot of stairs, and then rain, a closed kebab shop and a night bus with its engine running.\n\nYou check your phone. 00:49.",
+      "isEnding": true,
+      "choices": []
+    },
+    {
+      "title": "The broom",
+      "body": "He hands it over so fast that you almost drop it. By the time you look up he is on the stairs, taking them two at a time.\n\nThe floor is already clean. You start at the far end anyway.",
+      "isEnding": true,
+      "choices": []
+    }
+  ]
+}

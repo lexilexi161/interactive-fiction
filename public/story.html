@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit story</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/story.js"></script>
+</head>
+<body>
+  <main>
+    <a href="index.html">← All stories</a>
+    <h1>Story</h1>
+    <p id="status" role="status"></p>
+
+    <div id="content" hidden>
+      <form id="story">
+        <label>Title <input name="title" required maxlength="200"></label>
+        <label>Summary <textarea name="summary" rows="2"></textarea></label>
+        <label>Start scene <select name="start"></select></label>
+        <button>Save</button>
+      </form>
+
+      <h2>Scenes</h2>
+      <ul id="scenes"></ul>
+      <form id="new-scene" class="row">
+        <label>New scene <input name="title" required maxlength="200"></label>
+        <button>Add</button>
+      </form>
+
+      <h2>Publish <span id="state" class="tag"></span></h2>
+      <p class="small">Changing scenes or choices turns a published story back into a draft.</p>
+      <button type="button" id="publish">Publish</button>
+      <div id="problems" role="alert"></div>
+
+      <h2>Other</h2>
+      <p>
+        <a id="play" href="#">Play</a>
+        <a id="export" href="#">Export as JSON</a>
+        <button type="button" id="delete">Delete story</button>
+      </p>
+    </div>
+  </main>
+</body>
+</html>

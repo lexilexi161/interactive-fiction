@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edit scene</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/scene.js"></script>
+</head>
+<body>
+  <main>
+    <a id="back" href="index.html">← Back</a>
+    <h1>Scene</h1>
+    <p id="status" role="status"></p>
+
+    <div id="content" hidden>
+      <form id="scene">
+        <label>Title <input name="title" required maxlength="200"></label>
+        <label>Text <textarea name="body" rows="8"></textarea></label>
+        <label class="check"><input type="checkbox" name="isEnding"> This scene is an ending</label>
+        <button>Save</button>
+      </form>
+
+      <h2>Choices</h2>
+      <ul id="choices" class="plain"></ul>
+
+      <h3>Add a choice</h3>
+      <form id="new-choice" class="row">
+        <label>Text <input name="label" required maxlength="200"></label>
+        <label>Leads to <select name="target"></select></label>
+        <button>Add</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

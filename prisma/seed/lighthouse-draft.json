@@ -1,0 +1,34 @@
+{
+  "title": "The lighthouse (draft)",
+  "summary": "Not finished. Try to publish it to see what is missing.",
+  "start": 0,
+  "scenes": [
+    {
+      "title": "The rocks",
+      "body": "The boat is gone. The light is still turning.",
+      "isEnding": false,
+      "choices": [{ "label": "Try the door", "to": 1 }]
+    },
+    {
+      "title": "The door",
+      "body": "It opens before you touch it.",
+      "isEnding": false,
+      "choices": [
+        { "label": "Go down", "to": 2 },
+        { "label": "Go back to the rocks", "to": 0 }
+      ]
+    },
+    {
+      "title": "The cellar",
+      "body": "It is dark.",
+      "isEnding": false,
+      "choices": []
+    },
+    {
+      "title": "The attic",
+      "body": "You can see the whole coast from here.",
+      "isEnding": true,
+      "choices": []
+    }
+  ]
+}

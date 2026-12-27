@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interactive Fiction</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/list.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Stories</h1>
+
+    <form id="filters" class="row">
+      <label>Search <input type="search" name="q"></label>
+      <label>Show
+        <select name="published">
+          <option value="">all</option>
+          <option value="true">published</option>
+          <option value="false">drafts</option>
+        </select>
+      </label>
+      <button>Filter</button>
+    </form>
+
+    <p id="status" role="status"></p>
+    <ul id="stories" class="cards"></ul>
+
+    <p>
+      <button type="button" id="prev" disabled>Previous</button>
+      <span id="page"></span>
+      <button type="button" id="next" disabled>Next</button>
+    </p>
+
+    <h2>New story</h2>
+    <form id="create">
+      <label>Title <input name="title" required maxlength="200"></label>
+      <label>Summary <textarea name="summary" rows="2"></textarea></label>
+      <button>Create</button>
+    </form>
+
+    <h2>Import a story</h2>
+    <label>File exported from the editor <input type="file" id="import" accept=".json"></label>
+  </main>
+</body>
+</html>
