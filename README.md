@@ -6,24 +6,21 @@ Node + Express, SQLite through Prisma 7, vanilla JavaScript in the browser.
 
 ## Install and run
 
-You need Node 20.19 or newer.
+Requires **Node.js 20.19** or newer.
 
-```
+```bash
 npm install
 npm run setup
 npm start
 ```
 
-Then open http://localhost:3000.
+Once the server is running, open `http://localhost:3000` in your browser.
 
-`npm run setup` generates the Prisma client, applies the migration and adds two stories: one that is complete, and a broken draft to try the publish button on. Running it again doesn't duplicate them.
-
-`npm test` runs the tests. They use their own database (`test.db`), so your stories are safe. Run `npm run setup` at least once before.
-
-Prisma stays on version 7 in `package.json`, the version the subject is written for. A plain `npm install prisma` would now install 8.
+- `npm run setup` generates the Prisma client, applies the database migration, and seeds two sample stories (one complete story and one draft for testing publish validation). Re-running it does not duplicate existing data.
+- `npm test` runs the unit and API test suite against a separate SQLite database (`test.db`), leaving `dev.db` untouched. Run `npm run setup` at least once before running tests.
+- Prisma is pinned to version **7** in `package.json` to match the project requirements (running an unpinned `npm install prisma` would install version 8).
 
 ## Who did what
-
 
 ### Stanislaw Wojciechowski
 
