@@ -85,6 +85,7 @@ sceneForm.addEventListener('submit', (event) => {
       method: 'PATCH',
       body: { title: title.value, body: body.value, isEnding: isEnding.checked },
     });
+    document.title = `Edit: ${scene.title}`;
     heading.textContent = scene.title;
     showStatus('Saved.');
   });

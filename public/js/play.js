@@ -51,19 +51,26 @@ async function choose(choiceId) {
 
 // keys 1 to 9 pick a choice
 document.addEventListener('keydown', (event) => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (!/^[1-9]$/.test(event.key)) return;
   const button = buttons.querySelectorAll('button')[Number(event.key) - 1];
-  if (button) button.click();
+  if (button && !button.disabled) button.click();
 });
 
 async function start() {
+  const storyId = idFromUrl('story');
+  if (!playId && !storyId) {
+    showStatus('Pick a story from the list to start playing.');
+    return;
+  }
+
   showStatus('Loading...');
   try {
     let play;
     if (playId) {
       play = await api(`/plays/${playId}`);
     } else {
-      play = await api('/plays', { method: 'POST', body: { storyId: Number(idFromUrl('story')) } });
+      play = await api('/plays', { method: 'POST', body: { storyId: Number(storyId) } });
       playId = play.id;
       // so refreshing the page continues this game instead of starting a new one
       history.replaceState(null, '', `play.html?id=${playId}`);
