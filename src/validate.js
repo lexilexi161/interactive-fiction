@@ -11,8 +11,12 @@ export function checkId(value, name) {
   return value;
 }
 
-// for req.params and req.query, which are always strings
+// for req.params and req.query, which arrive as strings
 export function toInt(text, name = 'id') {
+  if (typeof text === 'number') return checkId(text, name);
+  if (typeof text !== 'string' || !/^\d+$/.test(text)) {
+    throw new HttpError(400, `${name} must be a positive integer`);
+  }
   return checkId(Number(text), name);
 }
 

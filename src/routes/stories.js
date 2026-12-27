@@ -19,8 +19,8 @@ router.get('/stories', async (req, res) => {
     }
     where.published = req.query.published === 'true';
   }
-  if (req.query.q) {
-    where.title = { contains: String(req.query.q) };
+  if (typeof req.query.q === 'string' && req.query.q.trim() !== '') {
+    where.title = { contains: req.query.q.trim() };
   }
 
   const total = await prisma.story.count({ where });

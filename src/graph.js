@@ -9,9 +9,11 @@ export function findReachable(scenes, startSceneId) {
   while (toVisit.length > 0) {
     const id = toVisit.pop();
     if (visited.has(id)) continue; // stories can loop
+    const scene = byId.get(id);
+    if (!scene) continue;
     visited.add(id);
 
-    for (const choice of byId.get(id).choices) {
+    for (const choice of scene.choices) {
       toVisit.push(choice.toSceneId);
     }
   }
