@@ -25,17 +25,17 @@ Prisma stays on version 7 in `package.json`, the version the subject is written 
 ## Who did what
 
 
-### stanislaw wojciechowski
+### Stanislaw Wojciechowski
 
 - Database: the `Story` and `Scene` models
 - API: story and scene CRUD, and publishing
 - Front end: story list, story editor, scene editor
 - Rule 3: graph validation (`src/graph.js`, publish route)
 
-### beno goerge 
+### Beno George
 
 - Database: the `Choice` and `Playthrough` models
-- API: choices, and starting and advancing a play
+- API: choices, and starting, advancing, and deleting a play
 - Front end: choice editor, player screen
 - Rule 2: move legality (`POST /api/plays/:id/choices`)
 
@@ -102,5 +102,6 @@ tests/                  graph.test.js (unit) and api.test.js (over HTTP)
 - An imported story is always a draft, even if the original was published.
 
 ## Video
-the video is attached on moodle
+
+The demo video is attached on Moodle.
 A 3 to 5 minute screen recording showing: creating a story, a refused publish, the fixed publish, a full playthrough, and an illegal move refused with 409.
