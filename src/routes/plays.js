@@ -59,4 +59,9 @@ router.post('/plays/:id/choices', async (req, res) => {
   res.json(await getPlay(id));
 });
 
+router.delete('/plays/:id', async (req, res) => {
+  await prisma.playthrough.delete({ where: { id: toInt(req.params.id) } });
+  res.status(204).end();
+});
+
 export default router;
