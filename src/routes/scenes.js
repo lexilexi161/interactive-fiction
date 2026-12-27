@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { prisma } from '../db.js';
 import { HttpError } from '../errors.js';
-import { unpublish } from '../unpublish.js';
 import { checkText, readScene, toInt } from '../validate.js';
 
 const router = Router();
@@ -20,8 +19,10 @@ router.post('/stories/:id/scenes', async (req, res) => {
   const data = readScene(body);
 
   // a new scene has no choice leading to it yet, so the story can't stay published
-  await unpublish(storyId);
-  const scene = await prisma.scene.create({ data: { ...data, storyId } });
+  const [, scene] = await prisma.$transaction([
+    prisma.story.update({ where: { id: storyId }, data: { published: false } }),
+    prisma.scene.create({ data: { ...data, storyId } }),
+  ]);
   res.status(201).json(scene);
 });
 
@@ -43,10 +44,18 @@ router.patch('/scenes/:id', async (req, res) => {
   const id = toInt(req.params.id);
   const data = readScene(req.body ?? {});
   const before = await prisma.scene.findUniqueOrThrow({ where: { id } });
-  const scene = await prisma.scene.update({ where: { id }, data });
+  if (Object.keys(data).length === 0) return res.json(before);
 
   // fixing a typo is fine, but removing an ending can create a dead end
-  if (scene.isEnding !== before.isEnding) await unpublish(scene.storyId);
+  const endingChanged = data.isEnding !== undefined && data.isEnding !== before.isEnding;
+  const scene = endingChanged
+    ? (
+        await prisma.$transaction([
+          prisma.scene.update({ where: { id }, data }),
+          prisma.story.update({ where: { id: before.storyId }, data: { published: false } }),
+        ])
+      )[0]
+    : await prisma.scene.update({ where: { id }, data });
   res.json(scene);
 });
 
@@ -69,8 +78,8 @@ router.delete('/scenes/:id', async (req, res) => {
   await prisma.$transaction([
     prisma.choice.deleteMany({ where: { fromSceneId: id } }),
     prisma.scene.delete({ where: { id } }),
+    prisma.story.update({ where: { id: scene.storyId }, data: { published: false } }),
   ]);
-  await unpublish(scene.storyId);
   res.status(204).end();
 });
 
