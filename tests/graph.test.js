@@ -35,3 +35,13 @@ test('a story without a start scene is refused', () => {
   const problems = findProblems({ startSceneId: null, scenes: [] });
   assert.equal(problems.missingStart, true);
 });
+
+test('findReachable ignores choices targeting missing scenes', () => {
+  const scenes = [scene(1, [2, 999]), scene(2, [], true)];
+  assert.deepEqual(findReachable(scenes, 1), new Set([1, 2]));
+});
+
+test('findReachable returns empty set when start scene is missing', () => {
+  const scenes = [scene(1, [], true)];
+  assert.deepEqual(findReachable(scenes, 99), new Set());
+});

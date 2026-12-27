@@ -212,3 +212,62 @@ test('an exported story can be imported back', async () => {
   exported.data.scenes[0].choices[0].to = 99;
   assert.equal((await request('POST', '/stories/import', exported.data)).status, 400);
 });
+
+test('non-integer ids and query parameters are rejected with 400', async () => {
+  for (const path of ['/stories/1.5', '/stories/0x10', '/stories/1e2', '/stories?page=1.5', '/stories?page=1&page=2']) {
+    assert.equal((await request('GET', path)).status, 400, path);
+  }
+});
+
+test('editing text keeps a story published while changing links or endings unpublishes it', async () => {
+  const { story, hall, garden, cellar, toGarden } = await createStory();
+  assert.equal((await request('POST', `/stories/${story.id}/publish`)).status, 200);
+
+  await request('PATCH', `/choices/${toGarden.id}`, { label: 'step into the garden' });
+  await request('PATCH', `/scenes/${hall.id}`, { body: 'A quiet hallway.' });
+  assert.equal((await request('GET', `/stories/${story.id}`)).data.published, true);
+
+  await request('PATCH', `/choices/${toGarden.id}`, { toSceneId: cellar.id });
+  assert.equal((await request('GET', `/stories/${story.id}`)).data.published, false);
+
+  await request('PATCH', `/choices/${toGarden.id}`, { toSceneId: garden.id });
+  assert.equal((await request('POST', `/stories/${story.id}/publish`)).status, 200);
+
+  await request('PATCH', `/scenes/${garden.id}`, { isEnding: false });
+  assert.equal((await request('GET', `/stories/${story.id}`)).data.published, false);
+});
+
+test('a scene with only a self-loop can be deleted', async () => {
+  const { story } = await createStory();
+  const loop = await create(`/stories/${story.id}/scenes`, { title: 'loop' });
+  await create(`/scenes/${loop.id}/choices`, { label: 'stay', toSceneId: loop.id });
+
+  assert.equal((await request('DELETE', `/scenes/${loop.id}`)).status, 204);
+  assert.equal((await request('GET', `/scenes/${loop.id}`)).status, 404);
+});
+
+test('playthrough creation checks start scene and supports deletion', async () => {
+  const story = await create('/stories', { title: 'No start yet' });
+  assert.equal((await request('POST', '/plays', { storyId: story.id })).status, 409);
+  assert.equal((await request('POST', '/plays', { storyId: 999999 })).status, 404);
+
+  const ready = await createStory('Playable');
+  const play = await create('/plays', { storyId: ready.story.id });
+  assert.equal((await request('POST', `/plays/${play.id}/choices`, { choiceId: 'bad' })).status, 400);
+
+  assert.equal((await request('DELETE', `/plays/${play.id}`)).status, 204);
+  assert.equal((await request('GET', `/plays/${play.id}`)).status, 404);
+  assert.equal((await request('DELETE', `/plays/${play.id}`)).status, 404);
+});
+
+test('failed import rolls back without leaving a partial story', async () => {
+  const before = (await request('GET', '/stories?perPage=50')).data.total;
+  const bad = {
+    title: 'Broken import',
+    start: 0,
+    scenes: [{ title: 'Start', body: 123, choices: [] }],
+  };
+  assert.equal((await request('POST', '/stories/import', bad)).status, 400);
+  const afterCount = (await request('GET', '/stories?perPage=50')).data.total;
+  assert.equal(afterCount, before);
+});
